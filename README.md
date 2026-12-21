@@ -118,14 +118,14 @@ The repo includes [`render.yaml`](./render.yaml), a Render Blueprint that provis
 
 1. Push this project to a GitHub repository.
 2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and select the repository.
-3. Render reads `render.yaml` and shows the `vinayaka-portfolio-arlp` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Deploy Blueprint**.
-4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com`. If the plain name is taken, Render appends a suffix (that is why this deployment is `vinayaka-portfolio-arlp`); keep the service `name` and the `fromService.name` in `render.yaml` in sync with whatever Render assigns.
+3. Render reads `render.yaml` and shows the `vinayaka-portfolio` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Deploy Blueprint**.
+4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com`. If the plain name is already taken, Render appends a suffix (that is why this deployment is `vinayaka-portfolio-arlp`). Leave the `name` values in `render.yaml` as `vinayaka-portfolio` — the Blueprint keeps tracking the suffixed service under that name, and renaming it in the file would create a duplicate service.
 
 ### What the Blueprint configures
 
 | Setting | Value |
 | --- | --- |
-| Service name | `vinayaka-portfolio-arlp` |
+| Blueprint service name | `vinayaka-portfolio` (assigned URL: `vinayaka-portfolio-arlp.onrender.com`) |
 | Service type | Web Service, Node runtime, free plan, Singapore region |
 | Build command | `npm ci --include=dev && npm run build` |
 | Start command | `npm run start` (`next start` binds to Render's `PORT`) |

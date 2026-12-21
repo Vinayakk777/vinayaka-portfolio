@@ -7,12 +7,16 @@
 # a Web Service (not a Static Site). "next start" listens on Render's PORT.
 #
 # Live at: https://vinayaka-portfolio-arlp.onrender.com
-# (Render appended "-arlp" because the plain "vinayaka-portfolio" subdomain
-# was already taken; the name below matches the service Render created.)
+#
+# NOTE: keep the service name below as "vinayaka-portfolio". Render appends a
+# random suffix to the actual service name and onrender.com subdomain if the
+# plain name is already taken (here it became "vinayaka-portfolio-arlp"), but
+# the Blueprint keeps tracking the resource by the name written in this file.
+# Renaming it here makes Render think a new service is being added.
 
 services:
   - type: web
-    name: vinayaka-portfolio-arlp
+    name: vinayaka-portfolio
     runtime: node
     plan: free
     region: singapore
@@ -32,7 +36,7 @@ services:
       - key: NEXT_PUBLIC_SITE_URL
         fromService:
           type: web
-          name: vinayaka-portfolio-arlp
+          name: vinayaka-portfolio
           envVarKey: RENDER_EXTERNAL_URL
 
       # Contact form delivery. Leave RESEND_API_KEY empty to use the built-in

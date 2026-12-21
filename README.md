@@ -110,31 +110,29 @@ public/og.png              1200×630 social share image
 
 ## Deploy on Render
 
-The repo includes [`render.yaml`](./render.yaml), a Render Blueprint that provisions everything as a single Node **Web Service** (not a Static Site, because the contact form needs the `/api/contact` server route).
+**Live site:** https://vinayaka-portfolio-arlp.onrender.com
 
-### One-click Blueprint deploy
+The repo includes [`render.yaml`](./render.yaml), a Render Blueprint that provisions everything as a single Node **Web Service** (not a Static Site, because the contact form needs the `/api/contact` server route). The Blueprint is already deployed in the `My Workspace` workspace; every push to `main` that changes the service config triggers a redeploy automatically, and pushes that change app code deploy via auto-deploy.
 
-1. Push this project to a GitHub repository (already done if you cloned from GitHub).
-2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and select the repository, or open the Blueprint link directly:
+### Fresh Blueprint deploy (e.g. a fork or another account)
 
-   ```
-   https://dashboard.render.com/blueprint/new?repo=https://github.com/Vinayakk777/vinayaka-portfolio
-   ```
-
-3. Render reads `render.yaml` and shows the `vinayaka-portfolio` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Apply** / **Deploy Blueprint**.
-4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com` (for example `https://vinayaka-portfolio.onrender.com`).
+1. Push this project to a GitHub repository.
+2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and select the repository.
+3. Render reads `render.yaml` and shows the `vinayaka-portfolio-arlp` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Deploy Blueprint**.
+4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com`. If the plain name is taken, Render appends a suffix (that is why this deployment is `vinayaka-portfolio-arlp`); keep the service `name` and the `fromService.name` in `render.yaml` in sync with whatever Render assigns.
 
 ### What the Blueprint configures
 
 | Setting | Value |
 | --- | --- |
+| Service name | `vinayaka-portfolio-arlp` |
 | Service type | Web Service, Node runtime, free plan, Singapore region |
 | Build command | `npm ci --include=dev && npm run build` |
 | Start command | `npm run start` (`next start` binds to Render's `PORT`) |
 | Node version | `24.24.0` via `NODE_VERSION` |
 | Health check | `/` |
 | `NEXT_PUBLIC_SITE_URL` | Automatically wired to Render's `RENDER_EXTERNAL_URL` via a self-referencing `fromService` env var, so canonical, Open Graph, sitemap, and robots URLs match the live `onrender.com` address |
-| `RESEND_API_KEY` | Prompted during Blueprint setup (`sync: false`); optional |
+| `RESEND_API_KEY` | Optional; empty means the contact form uses the mailto fallback |
 | `CONTACT_TO_EMAIL` | `pvinayakk@gmail.com` |
 | `CONTACT_FROM_EMAIL` | `Portfolio Contact <onboarding@resend.dev>` (change after verifying a domain in Resend) |
 

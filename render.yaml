@@ -1,14 +1,18 @@
-# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+﻿# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 #
 # Render Blueprint — deploys the portfolio as a Node web service.
 # Docs: https://render.com/docs/blueprint-spec
 #
 # The site is a Next.js app with one server route (/api/contact), so it runs as
 # a Web Service (not a Static Site). "next start" listens on Render's PORT.
+#
+# Live at: https://vinayaka-portfolio-arlp.onrender.com
+# (Render appended "-arlp" because the plain "vinayaka-portfolio" subdomain
+# was already taken; the name below matches the service Render created.)
 
 services:
   - type: web
-    name: vinayaka-portfolio
+    name: vinayaka-portfolio-arlp
     runtime: node
     plan: free
     region: singapore
@@ -28,7 +32,7 @@ services:
       - key: NEXT_PUBLIC_SITE_URL
         fromService:
           type: web
-          name: vinayaka-portfolio
+          name: vinayaka-portfolio-arlp
           envVarKey: RENDER_EXTERNAL_URL
 
       # Contact form delivery. Leave RESEND_API_KEY empty to use the built-in

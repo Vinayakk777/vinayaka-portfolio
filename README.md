@@ -110,7 +110,7 @@ public/og.png              1200×630 social share image
 
 ## Deploy on Render
 
-**Live site:** https://vinayakaprabhu.onrender.com
+**Live site:** https://uvinayakaprabhu.onrender.com
 
 The repo includes [`render.yaml`](./render.yaml), a Render Blueprint that provisions everything as a single Node **Web Service** (not a Static Site, because the contact form needs the `/api/contact` server route). The Blueprint is already deployed in the `My Workspace` workspace; every push to `main` that changes the service config triggers a redeploy automatically, and pushes that change app code deploy via auto-deploy.
 
@@ -118,14 +118,14 @@ The repo includes [`render.yaml`](./render.yaml), a Render Blueprint that provis
 
 1. Push this project to a GitHub repository.
 2. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** and select the repository.
-3. Render reads `render.yaml` and shows the `vinayakaprabhu` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Deploy Blueprint**.
-4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com` (here `https://vinayakaprabhu.onrender.com`). If the plain name is already taken, Render appends a random suffix to the actual service name and subdomain automatically — leave the `name` values in `render.yaml` untouched, because the Blueprint keeps tracking the service under the name written in the file. Renaming it in the file after creation would make Render create a duplicate service.
+3. Render reads `render.yaml` and shows the `uvinayakaprabhu` web service. Leave `RESEND_API_KEY` empty if you want the mailto fallback, or paste a Resend key to enable direct email delivery. Click **Deploy Blueprint**.
+4. Wait for the first build to finish. Render serves the site at `https://<service-name>.onrender.com` (here `https://uvinayakaprabhu.onrender.com`). If the plain name is already taken, Render appends a random suffix to the actual service name and subdomain automatically — leave the `name` values in `render.yaml` untouched, because the Blueprint keeps tracking the service under the name written in the file. Renaming it in the file after creation would make Render create a duplicate service.
 
 ### What the Blueprint configures
 
 | Setting | Value |
 | --- | --- |
-| Blueprint service name | `vinayakaprabhu` (live at `vinayakaprabhu.onrender.com`) |
+| Blueprint service name | `uvinayakaprabhu` (live at `uvinayakaprabhu.onrender.com`) |
 | Service type | Web Service, Node runtime, free plan, Singapore region |
 | Build command | `npm ci --include=dev && npm run build` |
 | Start command | `npm run start` (`next start` binds to Render's `PORT`) |

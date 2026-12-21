@@ -6,17 +6,18 @@
 # The site is a Next.js app with one server route (/api/contact), so it runs as
 # a Web Service (not a Static Site). "next start" listens on Render's PORT.
 #
-# Live at: https://vinayaka-portfolio-arlp.onrender.com
+# Live at: https://vinayakaprabhu.onrender.com
 #
-# NOTE: keep the service name below as "vinayaka-portfolio". Render appends a
-# random suffix to the actual service name and onrender.com subdomain if the
-# plain name is already taken (here it became "vinayaka-portfolio-arlp"), but
-# the Blueprint keeps tracking the resource by the name written in this file.
-# Renaming it here makes Render think a new service is being added.
+# NOTE: do not rename the service here after the Blueprint has been created.
+# The Blueprint tracks the service by this name; changing it makes Render think
+# a new service is being added and it will create a duplicate with a suffix.
+# If the plain name is already taken at creation time, Render appends a random
+# suffix to the actual service name/subdomain automatically and keeps tracking
+# it under the name written below.
 
 services:
   - type: web
-    name: vinayaka-portfolio
+    name: vinayakaprabhu
     runtime: node
     plan: free
     region: singapore
@@ -36,7 +37,7 @@ services:
       - key: NEXT_PUBLIC_SITE_URL
         fromService:
           type: web
-          name: vinayaka-portfolio
+          name: vinayakaprabhu
           envVarKey: RENDER_EXTERNAL_URL
 
       # Contact form delivery. Leave RESEND_API_KEY empty to use the built-in

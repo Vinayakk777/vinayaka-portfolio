@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# Render Blueprint — deploys the portfolio as a Node web service.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# The site is a Next.js app with one server route (/api/contact), so it runs as
+# a Web Service (not a Static Site). "next start" listens on Render's PORT.
+
+services:
+  - type: web
+    name: vinayaka-portfolio
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+
+      # Public site URL used for canonical, Open Graph, sitemap, and robots.
+      # Wired to Render's built-in RENDER_EXTERNAL_URL so it always matches the
+      # service's onrender.com address. Override in the dashboard (and redeploy)
+      # after attaching a custom domain.
+      - key: NEXT_PUBLIC_SITE_URL
+        fromService:
+          type: web
+          name: vinayaka-portfolio
+          envVarKey: RENDER_EXTERNAL_URL
+
+      # Contact form delivery. Leave RESEND_API_KEY empty to use the built-in
+      # mailto fallback (no email provider required).
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        value: pvinayakk@gmail.com
+      - key: CONTACT_FROM_EMAIL
+        value: Portfolio Contact <onboarding@resend.dev>
